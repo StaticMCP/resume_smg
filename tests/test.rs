@@ -1,6 +1,5 @@
 use chrono::{DateTime, Utc};
 use resume_smg::*;
-use serde_json;
 use std::collections::HashMap;
 use std::fs;
 use tempfile::TempDir;

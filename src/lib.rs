@@ -489,7 +489,7 @@ impl StaticGenerator {
             if project.skills.len() > 1 {
                 for i in 0..project.skills.len() {
                     for j in (i + 1)..project.skills.len() {
-                        let mut pair = vec![project.skills[i].clone(), project.skills[j].clone()];
+                        let mut pair = [project.skills[i].clone(), project.skills[j].clone()];
                         pair.sort();
                         let key = pair.join(",");
 
