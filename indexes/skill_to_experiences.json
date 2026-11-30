@@ -1,24 +1,12 @@
 {
+  "stripe": [
+    "exp2"
+  ],
   "kafka": [
     "exp1"
   ],
   "nextjs": [
     "exp2"
-  ],
-  "css": [
-    "exp2"
-  ],
-  "aws": [
-    "exp1"
-  ],
-  "stripe": [
-    "exp2"
-  ],
-  "react": [
-    "exp1"
-  ],
-  "rust": [
-    "exp1"
   ],
   "kubernetes": [
     "exp1"
@@ -26,5 +14,17 @@
   "typescript": [
     "exp1",
     "exp2"
+  ],
+  "aws": [
+    "exp1"
+  ],
+  "css": [
+    "exp2"
+  ],
+  "react": [
+    "exp1"
+  ],
+  "rust": [
+    "exp1"
   ]
 }
