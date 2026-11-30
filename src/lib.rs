@@ -209,7 +209,8 @@ impl StaticGenerator {
                     },
                     MCPToolSchema {
                         name: "get_experiences_using_skill".to_string(),
-                        description: "Get all experiences that involve a specific skill".to_string(),
+                        description: "Get all experiences that involve a specific skill"
+                            .to_string(),
                         input_schema: serde_json::json!({
                             "type": "object",
                             "properties": {
@@ -232,7 +233,8 @@ impl StaticGenerator {
                     },
                     MCPToolSchema {
                         name: "find_skill_clusters".to_string(),
-                        description: "Find clusters of skills that frequently appear together".to_string(),
+                        description: "Find clusters of skills that frequently appear together"
+                            .to_string(),
                         input_schema: serde_json::json!({
                             "type": "object",
                             "properties": {},
@@ -250,7 +252,9 @@ impl StaticGenerator {
                     },
                     MCPToolSchema {
                         name: "get_resume_indexes".to_string(),
-                        description: "Get index-level details for skills, projects, and experiences".to_string(),
+                        description:
+                            "Get index-level details for skills, projects, and experiences"
+                                .to_string(),
                         input_schema: serde_json::json!({
                             "type": "object",
                             "properties": {},
@@ -259,7 +263,8 @@ impl StaticGenerator {
                     },
                     MCPToolSchema {
                         name: "get_experience_details".to_string(),
-                        description: "Get detailed information about a specific experience".to_string(),
+                        description: "Get detailed information about a specific experience"
+                            .to_string(),
                         input_schema: serde_json::json!({
                             "type": "object",
                             "properties": {
@@ -270,7 +275,8 @@ impl StaticGenerator {
                     },
                     MCPToolSchema {
                         name: "get_project_details".to_string(),
-                        description: "Get detailed information about a specific project".to_string(),
+                        description: "Get detailed information about a specific project"
+                            .to_string(),
                         input_schema: serde_json::json!({
                             "type": "object",
                             "properties": {
@@ -338,8 +344,14 @@ impl StaticGenerator {
 
     pub fn generate_tool_results(&self) -> Result<(), Box<dyn std::error::Error>> {
         fs::create_dir_all(format!("{}/tools/get_skills_for_project", self.output_dir))?;
-        fs::create_dir_all(format!("{}/tools/get_projects_using_skill", self.output_dir))?;
-        fs::create_dir_all(format!("{}/tools/get_experiences_using_skill", self.output_dir))?;
+        fs::create_dir_all(format!(
+            "{}/tools/get_projects_using_skill",
+            self.output_dir
+        ))?;
+        fs::create_dir_all(format!(
+            "{}/tools/get_experiences_using_skill",
+            self.output_dir
+        ))?;
         fs::create_dir_all(format!("{}/tools/get_shared_skills", self.output_dir))?;
         fs::create_dir_all(format!("{}/tools/get_basic_info", self.output_dir))?;
         fs::create_dir_all(format!("{}/tools/get_resume_indexes", self.output_dir))?;
@@ -352,16 +364,19 @@ impl StaticGenerator {
                 .iter()
                 .filter_map(|id| self.index.skill_lookup.get(id))
                 .collect();
-            
+
             let result = MCPToolResult {
                 content: vec![MCPToolContent {
                     content_type: "text".to_string(),
                     text: serde_json::to_string_pretty(&skills)?,
                 }],
             };
-            
+
             fs::write(
-                format!("{}/tools/get_skills_for_project/{}.json", self.output_dir, project.id),
+                format!(
+                    "{}/tools/get_skills_for_project/{}.json",
+                    self.output_dir, project.id
+                ),
                 serde_json::to_string_pretty(&result)?,
             )?;
         }
@@ -373,21 +388,24 @@ impl StaticGenerator {
                 .get(&skill.id)
                 .cloned()
                 .unwrap_or_default();
-            
+
             let projects: Vec<&Project> = project_ids
                 .iter()
                 .filter_map(|id| self.index.project_lookup.get(id))
                 .collect();
-            
+
             let result = MCPToolResult {
                 content: vec![MCPToolContent {
                     content_type: "text".to_string(),
                     text: serde_json::to_string_pretty(&projects)?,
                 }],
             };
-            
+
             fs::write(
-                format!("{}/tools/get_projects_using_skill/{}.json", self.output_dir, skill.id),
+                format!(
+                    "{}/tools/get_projects_using_skill/{}.json",
+                    self.output_dir, skill.id
+                ),
                 serde_json::to_string_pretty(&result)?,
             )?;
         }
@@ -399,59 +417,74 @@ impl StaticGenerator {
                 .get(&skill.id)
                 .cloned()
                 .unwrap_or_default();
-            
+
             let experiences: Vec<&Experience> = experience_ids
                 .iter()
                 .filter_map(|id| self.index.experience_lookup.get(id))
                 .collect();
-            
+
             let result = MCPToolResult {
                 content: vec![MCPToolContent {
                     content_type: "text".to_string(),
                     text: serde_json::to_string_pretty(&experiences)?,
                 }],
             };
-            
+
             fs::write(
-                format!("{}/tools/get_experiences_using_skill/{}.json", self.output_dir, skill.id),
+                format!(
+                    "{}/tools/get_experiences_using_skill/{}.json",
+                    self.output_dir, skill.id
+                ),
                 serde_json::to_string_pretty(&result)?,
             )?;
         }
 
         for (i, project_a) in self.resume.projects.iter().enumerate() {
-            fs::create_dir_all(format!("{}/tools/get_shared_skills/{}", self.output_dir, project_a.id))?;
-            
+            fs::create_dir_all(format!(
+                "{}/tools/get_shared_skills/{}",
+                self.output_dir, project_a.id
+            ))?;
+
             for project_b in self.resume.projects.iter().skip(i + 1) {
                 let skills_a: HashSet<String> = project_a.skills.iter().cloned().collect();
                 let skills_b: HashSet<String> = project_b.skills.iter().cloned().collect();
-                
+
                 let shared: Vec<&Skill> = skills_a
                     .intersection(&skills_b)
                     .filter_map(|id| self.index.skill_lookup.get(id))
                     .collect();
-                
+
                 let result = MCPToolResult {
                     content: vec![MCPToolContent {
                         content_type: "text".to_string(),
                         text: serde_json::to_string_pretty(&shared)?,
                     }],
                 };
-                
+
                 fs::write(
-                    format!("{}/tools/get_shared_skills/{}/{}.json", self.output_dir, project_a.id, project_b.id),
+                    format!(
+                        "{}/tools/get_shared_skills/{}/{}.json",
+                        self.output_dir, project_a.id, project_b.id
+                    ),
                     serde_json::to_string_pretty(&result)?,
                 )?;
-                
-                fs::create_dir_all(format!("{}/tools/get_shared_skills/{}", self.output_dir, project_b.id))?;
+
+                fs::create_dir_all(format!(
+                    "{}/tools/get_shared_skills/{}",
+                    self.output_dir, project_b.id
+                ))?;
                 fs::write(
-                    format!("{}/tools/get_shared_skills/{}/{}.json", self.output_dir, project_b.id, project_a.id),
+                    format!(
+                        "{}/tools/get_shared_skills/{}/{}.json",
+                        self.output_dir, project_b.id, project_a.id
+                    ),
                     serde_json::to_string_pretty(&result)?,
                 )?;
             }
         }
 
         let mut skill_combinations = HashMap::new();
-        
+
         for project in &self.resume.projects {
             if project.skills.len() > 1 {
                 for i in 0..project.skills.len() {
@@ -459,14 +492,14 @@ impl StaticGenerator {
                         let mut pair = vec![project.skills[i].clone(), project.skills[j].clone()];
                         pair.sort();
                         let key = pair.join(",");
-                        
+
                         skill_combinations
                             .entry(key)
                             .or_insert_with(Vec::new)
                             .push(project.id.clone());
                     }
                 }
-                
+
                 if project.skills.len() >= 3 {
                     let mut sorted_skills = project.skills.clone();
                     sorted_skills.sort();
@@ -478,19 +511,19 @@ impl StaticGenerator {
                 }
             }
         }
-        
+
         let significant_clusters: HashMap<String, Vec<String>> = skill_combinations
             .into_iter()
             .filter(|(_, projects)| projects.len() > 1)
             .collect();
-        
+
         let result = MCPToolResult {
             content: vec![MCPToolContent {
                 content_type: "text".to_string(),
                 text: serde_json::to_string_pretty(&significant_clusters)?,
             }],
         };
-        
+
         fs::write(
             format!("{}/tools/find_skill_clusters.json", self.output_dir),
             serde_json::to_string_pretty(&result)?,
@@ -504,7 +537,7 @@ impl StaticGenerator {
         };
         fs::write(
             format!("{}/tools/get_basic_info.json", self.output_dir),
-            serde_json::to_string_pretty(&basic_info_result)?
+            serde_json::to_string_pretty(&basic_info_result)?,
         )?;
 
         let indexes = serde_json::json!({
@@ -520,7 +553,7 @@ impl StaticGenerator {
         };
         fs::write(
             format!("{}/tools/get_resume_indexes.json", self.output_dir),
-            serde_json::to_string_pretty(&indexes_result)?
+            serde_json::to_string_pretty(&indexes_result)?,
         )?;
 
         for experience in &self.resume.experiences {
@@ -530,9 +563,12 @@ impl StaticGenerator {
                     text: serde_json::to_string_pretty(&experience)?,
                 }],
             };
-            
+
             fs::write(
-                format!("{}/tools/get_experience_details/{}.json", self.output_dir, experience.id),
+                format!(
+                    "{}/tools/get_experience_details/{}.json",
+                    self.output_dir, experience.id
+                ),
                 serde_json::to_string_pretty(&result)?,
             )?;
         }
@@ -544,9 +580,12 @@ impl StaticGenerator {
                     text: serde_json::to_string_pretty(&project)?,
                 }],
             };
-            
+
             fs::write(
-                format!("{}/tools/get_project_details/{}.json", self.output_dir, project.id),
+                format!(
+                    "{}/tools/get_project_details/{}.json",
+                    self.output_dir, project.id
+                ),
                 serde_json::to_string_pretty(&result)?,
             )?;
         }
@@ -576,13 +615,22 @@ pub fn build_index(resume: &Resume) -> ResumeIndex {
     let mut skill_to_projects = HashMap::new();
     let mut skill_to_experiences = HashMap::new();
     let mut project_to_experiences = HashMap::new();
-    
-    let experience_lookup: HashMap<String, Experience> = 
-        resume.experiences.iter().map(|e| (e.id.clone(), e.clone())).collect();
-    let project_lookup: HashMap<String, Project> = 
-        resume.projects.iter().map(|p| (p.id.clone(), p.clone())).collect();
-    let skill_lookup: HashMap<String, Skill> = 
-        resume.skills.iter().map(|s| (s.id.clone(), s.clone())).collect();
+
+    let experience_lookup: HashMap<String, Experience> = resume
+        .experiences
+        .iter()
+        .map(|e| (e.id.clone(), e.clone()))
+        .collect();
+    let project_lookup: HashMap<String, Project> = resume
+        .projects
+        .iter()
+        .map(|p| (p.id.clone(), p.clone()))
+        .collect();
+    let skill_lookup: HashMap<String, Skill> = resume
+        .skills
+        .iter()
+        .map(|s| (s.id.clone(), s.clone()))
+        .collect();
 
     for project in &resume.projects {
         for skill_id in &project.skills {
