@@ -1,4 +1,13 @@
 {
+  "rust": [
+    "proj1"
+  ],
+  "react": [
+    "proj2"
+  ],
+  "kafka": [
+    "proj2"
+  ],
   "stripe": [
     "proj3"
   ],
@@ -6,26 +15,17 @@
     "proj2",
     "proj3"
   ],
+  "kubernetes": [
+    "proj1"
+  ],
   "nextjs": [
     "proj3"
   ],
   "css": [
     "proj3"
   ],
-  "kubernetes": [
-    "proj1"
-  ],
-  "rust": [
-    "proj1"
-  ],
   "aws": [
     "proj1",
-    "proj2"
-  ],
-  "react": [
-    "proj2"
-  ],
-  "kafka": [
     "proj2"
   ]
 }
