@@ -1,31 +1,31 @@
 {
+  "stripe": [
+    "proj3"
+  ],
+  "rust": [
+    "proj1"
+  ],
+  "typescript": [
+    "proj2",
+    "proj3"
+  ],
+  "aws": [
+    "proj1",
+    "proj2"
+  ],
+  "nextjs": [
+    "proj3"
+  ],
+  "css": [
+    "proj3"
+  ],
   "react": [
     "proj2"
   ],
   "kubernetes": [
     "proj1"
   ],
-  "rust": [
-    "proj1"
-  ],
-  "aws": [
-    "proj1",
-    "proj2"
-  ],
-  "stripe": [
-    "proj3"
-  ],
-  "css": [
-    "proj3"
-  ],
   "kafka": [
     "proj2"
-  ],
-  "typescript": [
-    "proj2",
-    "proj3"
-  ],
-  "nextjs": [
-    "proj3"
   ]
 }
