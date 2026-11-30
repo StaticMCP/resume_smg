@@ -1,12 +1,15 @@
 {
-  "rust": [
-    "proj1"
-  ],
   "typescript": [
     "proj2",
     "proj3"
   ],
   "nextjs": [
+    "proj3"
+  ],
+  "kafka": [
+    "proj2"
+  ],
+  "stripe": [
     "proj3"
   ],
   "css": [
@@ -19,13 +22,10 @@
     "proj1",
     "proj2"
   ],
-  "kafka": [
-    "proj2"
-  ],
-  "stripe": [
-    "proj3"
-  ],
   "react": [
     "proj2"
+  ],
+  "rust": [
+    "proj1"
   ]
 }
