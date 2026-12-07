@@ -2,30 +2,30 @@
   "rust": [
     "proj1"
   ],
-  "nextjs": [
-    "proj3"
-  ],
-  "kubernetes": [
-    "proj1"
-  ],
-  "react": [
+  "kafka": [
     "proj2"
   ],
   "typescript": [
     "proj2",
     "proj3"
   ],
-  "css": [
-    "proj3"
-  ],
   "stripe": [
     "proj3"
+  ],
+  "kubernetes": [
+    "proj1"
   ],
   "aws": [
     "proj1",
     "proj2"
   ],
-  "kafka": [
+  "nextjs": [
+    "proj3"
+  ],
+  "css": [
+    "proj3"
+  ],
+  "react": [
     "proj2"
   ]
 }
